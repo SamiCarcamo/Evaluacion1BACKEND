@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Lista de Proyectos{% endblock %}
+
+{% block content %}
+    <h1>Mis Proyectos Personales</h1>
+    {% for proyecto in proyectos %}
+        <h2>{{ proyecto.nombre }}</h2>
+        <p>{{ proyecto.descripcion }}</p>
+        <hr>
+    {% endfor %}
+{% endblock %}

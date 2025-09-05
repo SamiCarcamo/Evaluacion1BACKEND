@@ -1,0 +1,29 @@
+{% load static %} <!--Sirve para cargar archivos estaticos como css, imagenes, js-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My Site{% endblock %}</title>
+    <link rel="stylesheet" href="static/css/estilos.css">
+</head>
+<body>
+    <!--Menu de navegacion-->
+    <nav>
+        <ul>
+            <li><a href="{%url 'proyectos:inicio' %}">Inicio</a></li>
+            <li><a href="{%url 'proyectos:lista_proyectos' %}">Proyectos</a></li>
+            
+        </ul>
+    </nav>
+    <!--Contemido especifico de cada pagina-->
+    <main class="contenedor-principal">
+    {% block content %}
+    {% endblock %}
+    </main>
+    <!--Pie de pagina-->
+    <footer>
+        <p>&copy; Evaluacion Backend 2025</p>
+    </footer>
+</body>
+</html>
